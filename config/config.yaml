@@ -1,0 +1,54 @@
+# =============================================================================
+# Web Automation AI Framework — Configuration
+# =============================================================================
+
+# Browser settings
+browser: chromium           # chromium | firefox | webkit
+headless: false
+viewport:
+  width: 1280
+  height: 720
+locale: en-US
+timezone: Asia/Jakarta
+base_url: ""                 # e.g. "https://example.com"
+screenshot_on_failure: true
+slow_mo: 0                   # ms delay between actions (for debugging)
+
+# AI Healing
+healing:
+  enabled: true
+
+  # Heuristic fallback (free, instant)
+  heuristics:
+    enabled: true
+    max_attempts: 3
+
+  # LLM-based healing (cost per call)
+  llm:
+    enabled: true
+    provider: openai          # openai | litellm
+    model: gpt-4o-mini
+    api_key: ""               # OR set env: HEALING_API_KEY or OPENAI_API_KEY
+    api_base: ""              # For OpenAI-compatible / local endpoints
+    temperature: 0.1
+    max_tokens: 500
+    timeout: 15
+    include_screenshot: true
+    include_page_source: true
+
+  # Cache healed locators
+  cache:
+    enabled: true
+    db_path: .healing_cache.json
+
+# Reporting
+reporting:
+  enabled: true
+  output_dir: reports/
+  screenshots: true
+
+# Logging
+logging:
+  level: INFO                 # DEBUG | INFO | WARNING | ERROR
+  file: logs/framework.log
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {name}:{function}:{line} | {message}"

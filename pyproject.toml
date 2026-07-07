@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "web-automation-ai-framework"
+version = "0.1.0"
+description = "Web automation framework (Playwright) with AI-powered element auto-healing"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+
+[project.urls]
+Home = "https://github.com/mkhaufillah/web-automation-ai-framework"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "web: Web tests using Playwright",
+    "smoke: Smoke tests",
+    "regression: Regression tests",
+    "healing: AI healing system tests",
+]
+log_cli = true
+log_cli_level = "INFO"

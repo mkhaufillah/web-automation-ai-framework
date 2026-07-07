@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+
+# Virtual env
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs & reports
+logs/
+*.log
+reports/
+videos/
+*.mp4
+
+# Healing cache
+.healing_cache.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
